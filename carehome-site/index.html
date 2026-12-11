@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<title>행복마을 요양원</title>
+<meta name="description" content="행복마을 요양원">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="hd">
+  <div class="hd-inner">
+    <a href="#/" class="logo" aria-label="홈">
+      <svg class="logo-leaf" viewBox="0 0 60 44" aria-hidden="true">
+        <path d="M30 42 C30 30 30 24 30 20" stroke="#5aa51f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M30 22 C20 4 6 6 2 8 C8 20 20 26 30 22Z" fill="#8cc43c"/>
+        <path d="M30 22 C40 4 54 6 58 8 C52 20 40 26 30 22Z" fill="#6fb02c"/>
+      </svg>
+      <span class="logo-txt"><small data-org="foundation"></small><b data-org="name"></b></span>
+    </a>
+    <ul class="tnb">
+      <li><a href="#/">홈으로</a></li>
+      <li><a href="#" id="bookmark">즐겨찾기</a></li>
+      <li id="tnb-auth"></li>
+    </ul>
+    <button class="m-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav id="gnb" aria-label="주 메뉴"><ul class="gnb-list"></ul></nav>
+</header>
+
+<main id="app"></main>
+
+<footer id="ft">
+  <div class="ft-inner">
+    <p class="ft-links">
+      <a href="#/policy/terms">이용약관</a> | <a href="#/policy/privacy"><b>개인정보처리방침</b></a> |
+      <a href="#/policy/email">이메일수집거부</a> | <a href="#/page/location">오시는길</a> | <a href="#/login">ADMIN</a>
+    </p>
+    <p class="ft-info" id="ft-info"></p>
+    <div class="ft-btns">
+      <a href="#/" class="circle-btn"><span class="ico ico-left"></span><em>홈으로</em></a>
+      <a href="#top" class="circle-btn" id="go-top"><span class="ico ico-up"></span><em>위로</em></a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
