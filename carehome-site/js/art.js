@@ -1,73 +1,85 @@
-/* 원본 사진 대신 쓰는 SVG 일러스트 모음 */
+/* 일러스트와 아이콘 (사진 대신 사용하는 SVG) */
 window.ART = (() => {
-  const tree = (w = 260) => `
-  <svg viewBox="0 0 260 260" width="${w}" aria-hidden="true">
-    <rect x="118" y="150" width="22" height="100" rx="6" fill="#6b4a2b"/>
-    <path d="M129 190 L95 160 M129 175 L165 145" stroke="#6b4a2b" stroke-width="8" stroke-linecap="round"/>
-    <g fill="#3f8f1f">
-      <circle cx="130" cy="95" r="70"/><circle cx="70" cy="125" r="48"/><circle cx="190" cy="125" r="48"/>
-      <circle cx="100" cy="60" r="40"/><circle cx="165" cy="60" r="40"/>
-    </g>
-    <g fill="#5fb22e" opacity=".85">
-      <circle cx="110" cy="80" r="34"/><circle cx="170" cy="105" r="30"/><circle cx="75" cy="120" r="26"/>
-    </g>
-    <g fill="#8fd14f" opacity=".6"><circle cx="100" cy="66" r="14"/><circle cx="160" cy="84" r="12"/><circle cx="68" cy="110" r="10"/></g>
-    <ellipse cx="130" cy="252" rx="110" ry="10" fill="#7cc242" opacity=".6"/>
-  </svg>`;
-
-  const balloon = (c1, c2, s = 1) => `
-  <svg viewBox="0 0 40 64" width="${40 * s}" aria-hidden="true">
-    <path d="M20 2 C34 2 39 14 37 24 C35 34 26 40 22 44 L18 44 C14 40 5 34 3 24 C1 14 6 2 20 2Z" fill="${c1}"/>
-    <path d="M20 2 C26 8 27 30 22 44 L18 44 C13 30 14 8 20 2Z" fill="${c2}"/>
-    <path d="M18 44 L15 52 M22 44 L25 52" stroke="#a07040" stroke-width="1"/>
-    <rect x="14" y="52" width="12" height="9" rx="2" fill="#a0703f"/>
-  </svg>`;
-
-  const city = (w = 520) => `
-  <svg viewBox="0 0 520 120" width="${w}" aria-hidden="true" fill="#c9c9c9" opacity=".75">
-    <rect x="0" y="60" width="30" height="60"/><rect x="34" y="30" width="26" height="90"/><rect x="64" y="70" width="40" height="50"/>
-    <rect x="110" y="20" width="22" height="100"/><path d="M110 20 L121 6 L132 20Z"/><rect x="138" y="55" width="34" height="65"/>
-    <rect x="180" y="40" width="28" height="80"/><rect x="214" y="75" width="44" height="45"/><rect x="380" y="35" width="30" height="85"/>
-    <path d="M380 35 L395 18 L410 35Z"/><rect x="416" y="60" width="36" height="60"/><rect x="458" y="25" width="24" height="95"/><rect x="488" y="70" width="32" height="50"/>
-    <g fill="#fff" opacity=".6"><rect x="40" y="40" width="4" height="6"/><rect x="50" y="40" width="4" height="6"/><rect x="40" y="56" width="4" height="6"/><rect x="50" y="56" width="4" height="6"/>
-    <rect x="115" y="34" width="4" height="6"/><rect x="124" y="34" width="4" height="6"/><rect x="115" y="50" width="4" height="6"/><rect x="124" y="50" width="4" height="6"/>
-    <rect x="386" y="50" width="4" height="6"/><rect x="398" y="50" width="4" height="6"/><rect x="462" y="40" width="4" height="6"/><rect x="472" y="40" width="4" height="6"/></g>
-  </svg>`;
-
-  const grass = () => `
-  <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 140 C60 120 120 30 150 0 C140 50 120 110 110 140Z" fill="#4caf1e"/>
-    <path d="M90 140 C150 110 230 60 290 50 C240 80 200 120 190 140Z" fill="#6cc030"/>
-    <path d="M180 140 C230 100 300 80 400 70 C330 100 290 120 280 140Z" fill="#3a9a14"/>
-  </svg>`;
-
-  const butterfly = (c = '#f3c623') => `
-  <svg viewBox="0 0 60 50" width="56" aria-hidden="true">
-    <ellipse cx="18" cy="18" rx="16" ry="14" fill="${c}" stroke="#222" stroke-width="2"/>
-    <ellipse cx="42" cy="18" rx="16" ry="14" fill="${c}" stroke="#222" stroke-width="2"/>
-    <ellipse cx="20" cy="37" rx="10" ry="9" fill="${c}" stroke="#222" stroke-width="2"/>
-    <ellipse cx="40" cy="37" rx="10" ry="9" fill="${c}" stroke="#222" stroke-width="2"/>
-    <rect x="28" y="8" width="4" height="38" rx="2" fill="#222"/>
-  </svg>`;
-
-  const person = (shirt, hair, wheel) => `
-  <svg viewBox="0 0 120 200" aria-hidden="true">
-    ${wheel ? '<circle cx="60" cy="160" r="34" fill="none" stroke="#777" stroke-width="5"/><circle cx="60" cy="160" r="4" fill="#777"/>' : ''}
-    <circle cx="60" cy="36" r="22" fill="#f4d3b5"/>
-    <path d="M38 34 C38 10 82 10 82 34 C78 22 44 22 38 34Z" fill="${hair}"/>
-    <path d="M30 70 C30 58 90 58 90 70 L94 ${wheel ? 140 : 190} L26 ${wheel ? 140 : 190}Z" fill="${shirt}"/>
-    ${wheel ? '<rect x="40" y="130" width="50" height="16" rx="6" fill="#d9c7b0"/>' : ''}
-  </svg>`;
-
-  const icon = {
-    house: '<svg viewBox="0 0 80 70"><path d="M8 36 L40 8 L72 36" fill="none" stroke="#999" stroke-width="5" stroke-linejoin="round"/><rect x="18" y="34" width="44" height="30" fill="#fff" stroke="#999" stroke-width="3"/><path d="M4 66 Q40 52 76 66" fill="none" stroke="#9bbf6a" stroke-width="4"/></svg>',
-    building: '<svg viewBox="0 0 80 80"><path d="M10 60 L40 72 L72 56 L72 20 L42 8 L10 22Z" fill="#eee" stroke="#aaa" stroke-width="2"/><path d="M40 72 L42 8" stroke="#bbb" stroke-width="2"/><g fill="#bcd"><rect x="18" y="28" width="8" height="8"/><rect x="18" y="44" width="8" height="8"/><rect x="50" y="26" width="8" height="8"/><rect x="50" y="42" width="8" height="8"/></g></svg>',
-    mic: '<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4" fill="#2a8fd6"/><path d="M5 11 a7 7 0 0 0 14 0" fill="none" stroke="#2a8fd6" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#2a8fd6"/></svg>',
-    bldg: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="16" fill="#3d9a2c"/><rect x="13" y="11" width="8" height="11" fill="#6abf3b"/><g fill="#fff"><rect x="5" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="5" y="13" width="2" height="2"/><rect x="9" y="13" width="2" height="2"/><rect x="15" y="14" width="2" height="2"/></g></svg>',
-    cal: '<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="18" rx="3" fill="#e0567a"/><rect x="2" y="4" width="20" height="6" rx="3" fill="#c23a60"/><text x="12" y="19" font-size="7" text-anchor="middle" fill="#fff" font-weight="700">DATE</text></svg>',
-    phone: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#2b7fc7"/><path d="M17 13 C14 15 13 20 17 27 C21 34 27 37 31 35 L33 31 L28 28 L25 30 C22 28 20 25 19 22 L21 19 L18 14Z" fill="#fff"/></svg>',
-    plate: '<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#f7c600"/><circle cx="35" cy="35" r="25" fill="#fff"/><circle cx="35" cy="35" r="18" fill="#f3f3f3" stroke="#ddd"/><path d="M28 20 L28 50 M42 20 C46 26 46 34 42 36 L42 50" stroke="#666" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+  /* 메인 히어로: 아치형 창문 너머로 보이는 정원 — variant 'day' | 'eve' */
+  const sunroom = (variant = 'day') => {
+    const eve = variant === 'eve';
+    const sky = eve ? ['#F6E3C4', '#FBF3E6'] : ['#DCEBDF', '#F3F7F1'];
+    const light = eve ? '#F3D9A8' : '#FFFFFF';
+    const win = (x) => `
+      <g transform="translate(${x} 40)">
+        <path d="M0 230 V70 A60 60 0 0 1 120 70 V230 Z" fill="url(#sky-${variant})"/>
+        <g clip-path="url(#arch-${variant})">
+          <circle cx="${30 + (x % 50)}" cy="150" r="46" fill="#9BC2A3"/>
+          <circle cx="${90 - (x % 40)}" cy="170" r="40" fill="#7FAF8C"/>
+          <circle cx="60" cy="200" r="52" fill="#5E9771"/>
+          <rect x="0" y="206" width="120" height="30" fill="#C9DCC9"/>
+        </g>
+        <path d="M0 230 V70 A60 60 0 0 1 120 70 V230 Z" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+        <path d="M60 10 V230 M0 120 H120" stroke="#FFFFFF" stroke-width="4"/>
+      </g>`;
+    return `
+    <svg class="sunroom" viewBox="0 0 560 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky-${variant}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+        <linearGradient id="beam-${variant}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}" stop-opacity=".9"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></linearGradient>
+        <clipPath id="arch-${variant}"><path d="M0 230 V70 A60 60 0 0 1 120 70 V230 Z"/></clipPath>
+      </defs>
+      <rect width="560" height="320" fill="${eve ? '#F7EFE4' : '#F1F3EC'}"/>
+      ${win(40)}${win(200)}${win(360)}
+      <path d="M40 270 L560 270 L560 320 L0 320Z" fill="${eve ? '#EADBC6' : '#E3E8DD'}"/>
+      <path d="M100 80 L330 320 L460 320 L210 80Z" fill="url(#beam-${variant})" opacity=".55"/>
+      <g transform="translate(250 214)">
+        <path d="M0 56 V20 Q0 0 20 0 H60 Q80 0 80 20 V56" fill="none" stroke="#2E6A4F" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-6" y="30" width="92" height="14" rx="7" fill="#2E6A4F"/>
+      </g>
+      <g transform="translate(470 196)">
+        <path d="M10 74 H50 L44 40 H16Z" fill="#C98F5A"/>
+        <path d="M30 40 C14 20 18 6 30 0 C42 6 46 20 30 40Z" fill="#5E9771"/>
+        <path d="M30 40 C10 34 4 22 8 12 C22 14 30 24 30 40Z" fill="#7FAF8C"/>
+        <path d="M30 40 C50 34 56 22 52 12 C38 14 30 24 30 40Z" fill="#7FAF8C"/>
+      </g>
+    </svg>`;
   };
 
-  return { tree, balloon, city, grass, butterfly, person, icon };
+  /* 로고 마크: 둥근 사각형 안에 잎사귀 두 장이 십자를 이루는 형태 */
+  const mark = `
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#2E6A4F"/>
+      <path d="M20 9 C26 13 26 19 20 23 C14 19 14 13 20 9Z" fill="#CFE3D3"/>
+      <path d="M9 22 C13 16 19 16 20 23 C15 27 11 26 9 22Z" fill="#FFFFFF"/>
+      <path d="M31 22 C27 16 21 16 20 23 C25 27 29 26 31 22Z" fill="#FFFFFF"/>
+      <path d="M20 23 V32" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`;
+
+  /* 선 아이콘 (stroke = currentColor) */
+  const ic = (d, vb = 24) => `<svg viewBox="0 0 ${vb} ${vb}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const icon = {
+    home: ic('<path d="M3 11 L12 4 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M10 20 V14 H14 V20"/>'),
+    building: ic('<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9 H20 V21 H14"/><path d="M7 7 H8 M10 7 H11 M7 11 H8 M10 11 H11 M7 15 H8 M10 15 H11 M17 13 H17.5 M17 17 H17.5"/>'),
+    gallery: ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16 L15 11 L6 19"/>'),
+    phone: ic('<path d="M5 4 H9 L11 9 L8.5 10.5 A11 11 0 0 0 13.5 15.5 L15 13 L20 15 V19 A2 2 0 0 1 18 21 A16 16 0 0 1 3 6 A2 2 0 0 1 5 4Z"/>'),
+    pin: ic('<path d="M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    calendar: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10 H21 M8 3 V7 M16 3 V7"/>'),
+    notice: ic('<path d="M4 10 V14 H7 L14 18 V6 L7 10Z"/><path d="M17 9 A4 4 0 0 1 17 15"/>'),
+    news: ic('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9 H16 M8 13 H16 M8 17 H12"/>'),
+    meal: ic('<path d="M7 3 V10 A2 2 0 0 0 9 12 V21 M9 3 V8 M5 3 V8 A2 2 0 0 0 7 10"/><path d="M17 21 V3 C14 5 14 11 17 13"/>'),
+    heart: ic('<path d="M12 20 C5 15 3 11.5 3 8.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 21 8.5 C21 11.5 19 15 12 20Z"/>'),
+    arrow: ic('<path d="M9 6 L15 12 L9 18"/>'),
+    plus: ic('<path d="M12 5 V19 M5 12 H19"/>'),
+    up: ic('<path d="M6 14 L12 8 L18 14"/>'),
+    menu: ic('<path d="M4 7 H20 M4 12 H20 M4 17 H20"/>'),
+    close: ic('<path d="M6 6 L18 18 M18 6 L6 18"/>'),
+  };
+
+  /* 갤러리 썸네일: 장소마다 다른 톤의 간단한 실내 장면 */
+  const thumb = (i) => {
+    const tones = [['#E6EFE7', '#9BC2A3'], ['#F3EBDD', '#D2B48C'], ['#E3ECF0', '#96B4C2'], ['#EFE9F1', '#B9A5C2']];
+    const [bg, fg] = tones[i % tones.length];
+    return `<svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="${bg}"/>
+      <path d="M24 120 V44 A26 26 0 0 1 76 44 V120" fill="#fff" opacity=".7"/>
+      <circle cx="50" cy="92" r="22" fill="${fg}"/><rect x="92" y="70" width="48" height="50" rx="4" fill="${fg}" opacity=".6"/>
+      <rect x="0" y="108" width="160" height="12" fill="${fg}" opacity=".35"/></svg>`;
+  };
+
+  return { sunroom, mark, icon, thumb };
 })();
