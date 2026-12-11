@@ -41,14 +41,13 @@ window.ART = (() => {
     </svg>`;
   };
 
-  /* 로고 마크: 둥근 사각형 안에 잎사귀 두 장이 십자를 이루는 형태 */
+  /* 로고 마크: 둥근 사각형 안의 새싹 */
   const mark = `
     <svg viewBox="0 0 40 40" aria-hidden="true">
       <rect width="40" height="40" rx="12" fill="#2E6A4F"/>
-      <path d="M20 9 C26 13 26 19 20 23 C14 19 14 13 20 9Z" fill="#CFE3D3"/>
-      <path d="M9 22 C13 16 19 16 20 23 C15 27 11 26 9 22Z" fill="#FFFFFF"/>
-      <path d="M31 22 C27 16 21 16 20 23 C25 27 29 26 31 22Z" fill="#FFFFFF"/>
-      <path d="M20 23 V32" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 31 V20" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M20 21 C18 13 12 10 6 11 C7 18 12 22 20 21Z" fill="#CFE3D3"/>
+      <path d="M20 21 C22 12 28 9 34 10 C33 18 28 22 20 21Z" fill="#FFFFFF"/>
     </svg>`;
 
   /* 선 아이콘 (stroke = currentColor) */

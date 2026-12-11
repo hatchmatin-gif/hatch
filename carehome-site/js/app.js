@@ -181,7 +181,7 @@
         <section class="quick" aria-label="바로가기">
           <a href="#/page/greeting" class="q q1">
             <span class="q-ico">${I.home}</span>
-            <span class="q-body"><strong><span class="hide-m">${esc(O.short)}</span>요양원 소개</strong><span class="q-desc">우리 집처럼 아늑한 곳에서<br>따뜻한 손길로 보살펴 드립니다</span></span>
+            <span class="q-body"><strong><span class="hide-m">성암장수</span>마을 소개</strong><span class="q-desc">우리 집처럼 아늑한 분위기에서<br>따뜻하고 포근한 손길로 보살펴 드립니다</span></span>
             <span class="q-more">자세히 보기${I.arrow}</span>
           </a>
           <a href="#/page/overview" class="q q2"><span class="q-ico">${I.building}</span><span class="q-body"><strong>시설개요현황</strong><span class="q-desc">설립목적과 시설 규모</span></span></a>
@@ -208,7 +208,7 @@
             ${calendar(now.getFullYear(), now.getMonth(), false)}
             <a href="#/page/meal" class="meal-bn"><span class="t-ico">${I.meal}</span>
               <span class="meal-txt"><strong>주간식단표</strong><span>제철 재료로 만든 건강한 식단</span></span>${I.arrow}</a>
-            <ul class="partners" aria-label="관련 기관"><li>○○구청</li><li>국민건강보험</li><li>노인장기요양보험</li></ul>
+            <ul class="partners" aria-label="관련 기관"><li>강동구청</li><li>국민건강보험</li><li>노인장기요양보험</li></ul>
           </div>
         </section>
       </div>`;
